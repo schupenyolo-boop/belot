@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Белот Турнир – Мейдстън</title>
+  <meta name="description" content="Белот турнир в Мейдстън – събота, 11/10/2025 от 19:00. £30 на човек, £150 за 1-во място. Включени напитки и алкохол." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f4efe7;
+      --ink:#183a2d;
+      --accent:#8e2f2f;
+      --muted:#6b7c74;
+      --card:#fff;
+      --ring:#d9cdb8;
+      --radius:18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;}
+    a{color:var(--accent);text-decoration:none}
+    .container{max-width:980px;margin:auto;padding:20px}
+    header{
+      background:radial-gradient(1200px 600px at 70% -200px, rgba(142,47,47,.10), transparent),
+                 radial-gradient(1000px 500px at -100px 200px, rgba(24,58,45,.08), transparent);
+      border-bottom:1px solid var(--ring);
+    }
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding:48px 0}
+    @media (max-width:860px){.hero{grid-template-columns:1fr}}
+    .title{font-family:"Playfair Display",serif;font-weight:800;letter-spacing:.5px;font-size:clamp(34px,6vw,56px);margin:0}
+    .subtitle{font-family:"Playfair Display",serif;color:var(--accent);font-weight:700;margin:.2rem 0 1rem;font-size:clamp(18px,3.2vw,26px)}
+    .pill{display:inline-flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--ring);border-radius:999px;padding:8px 14px;margin:6px 6px 0 0;box-shadow:var(--shadow)}
+    .card{background:var(--card);border:1px solid var(--ring);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .card h3{margin:0 0 .6rem;font-family:"Playfair Display",serif;font-weight:800}
+    .stack{display:grid;gap:18px}
+    .section{padding:28px}
+    .grid{display:grid;gap:18px;grid-template-columns:repeat(12,1fr)}
+    .span-6{grid-column:span 6}
+    .span-4{grid-column:span 4}
+    .span-8{grid-column:span 8}
+    .span-12{grid-column:span 12}
+    @media(max-width:860px){.span-6,.span-4,.span-8,.span-12{grid-column:span 12}}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;border:1px solid var(--ring);padding:12px 16px;background:#fff;font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
+    .btn.primary{background:var(--ink);color:#fff}
+    .btn.accent{background:var(--accent);color:#fff}
+    .btn:active{transform:translateY(1px)}
+    .list{margin:.5rem 0 0;padding-left:1.1rem}
+    .kbd{font-family:ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", monospace;background:#f6f2ea;border:1px solid var(--ring);border-radius:6px;padding:2px 6px}
+    table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--ring);border-radius:var(--radius);overflow:hidden}
+    th,td{padding:12px 10px;border-bottom:1px solid var(--ring);text-align:left}
+    th{background:#fbfaf7;font-weight:700}
+    tr:last-child td{border-bottom:none}
+    .muted{color:var(--muted)}
+    footer{padding:40px 0;color:var(--muted);text-align:center}
+    .qr{width:120px;height:120px;border:1px dashed var(--ring);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px}
+    .badge{background:#fff;border:1px solid var(--ring);padding:6px 10px;border-radius:999px;font-weight:700}
+    .rules ol{margin:0;padding-left:1rem}
+    label{display:grid;gap:6px;font-weight:600}
+    .input{width:100%;padding:12px 12px;border:1px solid var(--ring);border-radius:10px;background:#fff}
+    .input:focus{outline:2px solid rgba(24,58,45,.25)}
+  </style>
+</head>
+<body>
+<header>
+  <div class="container hero">
+    <div>
+      <h1 class="title">Белот Турнир</h1>
+      <div class="subtitle">Мейдстън · събота, <span class="date">11/10/2025</span> · от 19:00</div>
+      <div>
+        <span class="pill">£30 на човек</span>
+        <span class="pill">£150 за 1‑во място</span>
+        <span class="pill">Включени напитки и алкохол</span>
+      </div>
+      <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn primary" href="#signup">Запиши отбор</a>
+        <a class="btn accent" href="#pay">Плати таксата сега</a>
+        <a class="btn" href="#rules">Правила</a>
+      </div>
+    </div>
+    <div class="card section stack" aria-label="Quick facts">
+      <div><span class="badge">4 отбора</span> <span class="badge">2× играчи</span> <span class="badge">Best‑of‑3 рунд</span></div>
+      <div class="muted">За да гарантираме участие, моля платете предварително. Местата са ограничени.</div>
+      <table>
+        <thead><tr><th>Детайл</th><th>Инфо</th></tr></thead>
+        <tbody>
+          <tr><td>Място</td><td>Мейдстън</td></tr>
+          <tr><td>Начало</td><td>19:00</td></tr>
+          <tr><td>Такса участие</td><td>£30 / човек (£60 / отбор)</td></tr>
+          <tr><td>Награда</td><td>£150 – 1‑во място</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</header>
+
+<main class="container stack" style="padding:28px 0 40px">
+  <!-- Sign‑up & Teams -->
+  <section id="signup" class="grid">
+    <div class="span-8 card section">
+      <h3>Записване на отбори</h3>
+      <p class="muted">Попълнете и изпратете формуляра. Местата са 4 отбора – първите потвърдени с плащане участват.</p>
+      <form id="teamForm" action="mailto:you@example.com" method="post" enctype="text/plain" onsubmit="handleSubmit(event)">
+        <div class="grid" style="gap:12px">
+          <div class="span-6"><label>Име на отбор<input required name="team" class="input"></label></div>
+          <div class="span-6"><label>Е-мейл за контакт<input required type="email" name="email" class="input"></label></div>
+          <div class="span-6"><label>Име на играч 1<input required name="p1" class="input"></label></div>
+          <div class="span-6"><label>Име на играч 2<input required name="p2" class="input"></label></div>
+          <div class="span-6"><label>Телефон (по избор)<input name="phone" class="input"></label></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <button class="btn primary" type="submit">Изпрати записване</button>
+          <a class="btn" href="#pay">Премини към плащане (£60)</a>
+        </div>
+      </form>
+    </div>
+
+    <div class="span-4 card section">
+      <h3>Потвърдени отбори</h3>
+      <p class="muted" id="teamsNote">Добавете отборите – (локален списък за предварителен преглед).</p>
+      <ol id="teamList" class="list"></ol>
+      <button class="btn" style="margin-top:8px" onclick="clearTeams()">Изчисти списъка (локално)</button>
+    </div>
+  </section>
+
+  <!-- Payment -->
+  <section id="pay" class="grid">
+    <div class="span-6 card section">
+      <h3>Плащане (предварително) – £60 / отбор</h3>
+      <p class="muted">Плащането потвърждава участието. Моля добавете <strong>името на отбора</strong> в описанието.</p>
+      <div style="display:grid;gap:12px">
+        <a class="btn accent" href="#" target="_blank" rel="noopener">Плати с Revolut</a>
+        <a class="btn primary" href="#" target="_blank" rel="noopener">Плати с Monzo</a>
+        <a class="btn" href="#" target="_blank" rel="noopener">Плати с PayPal</a>
+      </div>
+      <p class="muted" style="margin-top:12px">Нямаш Revolut/Monzo? Използвай банков превод ↓</p>
+    </div>
+
+    <div class="span-6 card section">
+      <h3>Банков превод</h3>
+      <p class="muted">Копирай детайлите и изпрати £60. Добави <em>Име на отбор</em> в основание.</p>
+      <table>
+        <tbody>
+          <tr><td>Име на получател</td><td><span id="accName">Вашето име</span></td></tr>
+          <tr><td>IBAN / Sort code</td><td><span id="accSort">12-34-56</span></td></tr>
+          <tr><td>Сметка</td><td><span id="accNo">12345678</span></td></tr>
+          <tr><td>Сума</td><td>£60</td></tr>
+          <tr><td>Основание</td><td>Белот – <span class="kbd">Име на отбор</span></td></tr>
+        </tbody>
+      </table>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn" onclick="copyBank()">Копирай детайлите</button>
+        <div class="qr">QR (по избор)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bracket -->
+  <section class="grid">
+    <div class="span-12 card section">
+      <h3>Схема на турнира (4 отбора)</h3>
+      <div class="muted">Best‑of‑3 по една среща. Победителите играят финал. При равни победи в групата – head‑to‑head.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px">
+        <div class="card section">
+          <strong>Полуфинал A</strong>
+          <div>Отбор 1 ________</div>
+          <div>Отбор 2 ________</div>
+        </div>
+        <div class="card section">
+          <strong>Полуфинал B</strong>
+          <div>Отбор 3 ________</div>
+          <div>Отбор 4 ________</div>
+        </div>
+        <div class="card section">
+          <strong>Финал</strong>
+          <div>Победител A ________</div>
+          <div>Победител B ________</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rules -->
+  <section id="rules" class="grid">
+    <div class="span-12 card section rules">
+      <h3>Кратки правила</h3>
+      <ol>
+        <li><strong>Режим:</strong> С от коз, Без коз (sans atout) или Всичко коз (tout atout) – обявява се преди раздаването.</li>
+        <li><strong>Мач:</strong> Best‑of‑3 раздавания (първи до 2 спечелени раздавания).</li>
+        <li><strong>Победител в раздаване:</strong> Отборът с повече точки в това раздаване.</li>
+        <li><strong>Белот‑Ребелот:</strong> +20 т.</li>
+        <li><strong>Последен взят:</strong> +10 т.; Капо (всички ръце) +90 т.</li>
+        <li><strong>Турнир:</strong> Повече спечелени мачове → класиране. При равенство – директен двубой (head‑to‑head).</li>
+        <li><strong>Честна игра:</strong> без телефони по време на ръка; дилърът се сменя по часовник.</li>
+        <li><strong>Възраст:</strong> 18+ (сервира се алкохол).</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">Въпроси? Пишете на <a href="mailto:you@example.com">you@example.com</a> или ни пишете в WhatsApp. Вижте секция „Плащане“ за предварително потвърждение.</div>
+</footer>
+
+<script>
+  // Lightweight local preview list (organizer can keep track on the day)
+  const key='belote_teams';
+  const listEl=()=>document.getElementById('teamList');
+  function renderTeams(){
+    const arr=JSON.parse(localStorage.getItem(key)||'[]');
+    listEl().innerHTML='';
+    arr.forEach((t,i)=>{
+      const li=document.createElement('li');
+      li.style.margin='8px 0';
+      li.innerHTML = `<strong>${i+1}. ${t.team}</strong> — ${t.p1} & ${t.p2} <span class="muted">(${t.email})</span>` + (t.paid? ' <span class="badge" style="margin-left:6px;background:var(--ink);color:#fff">Платено</span>':'' );
+      listEl().appendChild(li);
+    });
+    document.getElementById('teamsNote').textContent = arr.length? 'Списъкът е запазен само на това устройство.' : 'Все още няма записани отбори (преглед).';
+  }
+  function addTeam(obj){
+    const arr=JSON.parse(localStorage.getItem(key)||'[]');
+    arr.push(obj); localStorage.setItem(key,JSON.stringify(arr)); renderTeams();
+  }
+  function clearTeams(){localStorage.removeItem(key); renderTeams();}
+  function handleSubmit(e){
+    const f=e.target; const data=Object.fromEntries(new FormData(f).entries());
+    addTeam({...data, paid:false});
+    alert('Благодарим! Провери имейла си – и премини към плащане, за да потвърдиш.');
+  }
+  function copyBank(){
+    const str = `Получател: ${document.getElementById('accName').textContent}\nSort: ${document.getElementById('accSort').textContent}\nСметка: ${document.getElementById('accNo').textContent}\nСума: £60\nОснование: Белот – [Име на отбор]`;
+    navigator.clipboard.writeText(str).then(()=>alert('Детайлите са копирани.'));
+  }
+  document.addEventListener('DOMContentLoaded', renderTeams);
+</script>
+</body>
+</html>
