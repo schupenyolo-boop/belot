@@ -10,10 +10,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root{
-      --bg:#f4efe7;
-      --ink:#183a2d;
-      --accent:#8e2f2f;
-      --muted:#6b7c74;
+      --bg:#f4efe7;         /* parchment */
+      --ink:#183a2d;        /* deep green */
+      --accent:#8e2f2f;     /* burgundy */
+      --muted:#6b7c74;      /* slate */
       --card:#fff;
       --ring:#d9cdb8;
       --radius:18px;
@@ -41,8 +41,7 @@
     .span-6{grid-column:span 6}
     .span-4{grid-column:span 4}
     .span-8{grid-column:span 8}
-    .span-12{grid-column:span 12}
-    @media(max-width:860px){.span-6,.span-4,.span-8,.span-12{grid-column:span 12}}
+    @media(max-width:860px){.span-6,.span-4,.span-8{grid-column:span 12}}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;border:1px solid var(--ring);padding:12px 16px;background:#fff;font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
     .btn.primary{background:var(--ink);color:#fff}
     .btn.accent{background:var(--accent);color:#fff}
@@ -58,9 +57,6 @@
     .qr{width:120px;height:120px;border:1px dashed var(--ring);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px}
     .badge{background:#fff;border:1px solid var(--ring);padding:6px 10px;border-radius:999px;font-weight:700}
     .rules ol{margin:0;padding-left:1rem}
-    label{display:grid;gap:6px;font-weight:600}
-    .input{width:100%;padding:12px 12px;border:1px solid var(--ring);border-radius:10px;background:#fff}
-    .input:focus{outline:2px solid rgba(24,58,45,.25)}
   </style>
 </head>
 <body>
@@ -102,26 +98,45 @@
     <div class="span-8 card section">
       <h3>Записване на отбори</h3>
       <p class="muted">Попълнете и изпратете формуляра. Местата са 4 отбора – първите потвърдени с плащане участват.</p>
-      <form id="teamForm" action="mailto:you@example.com" method="post" enctype="text/plain" onsubmit="handleSubmit(event)">
+      <!--
+        HOW TO CONNECT THIS FORM
+        1) Заменете action="" с линк към ваша форма (Google Form) или
+           към ваш бекенд (/system/belote/register.php). За сега използваме mailto: като базова опция.
+      -->
+      <form id="teamForm" action="#" method="post" onsubmit="handleSubmit(event)">
         <div class="grid" style="gap:12px">
           <div class="span-6"><label>Име на отбор<input required name="team" class="input"></label></div>
-          <div class="span-6"><label>Е-мейл за контакт<input required type="email" name="email" class="input"></label></div>
+          <div class="span-6"><label>Е‑мейл за контакт<input required type="email" name="email" class="input"></label></div>
           <div class="span-6"><label>Име на играч 1<input required name="p1" class="input"></label></div>
           <div class="span-6"><label>Име на играч 2<input required name="p2" class="input"></label></div>
           <div class="span-6"><label>Телефон (по избор)<input name="phone" class="input"></label></div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-          <button class="btn primary" type="submit">Изпрати записване</button>
+          <button class="btn primary" type="submit">Изпрати записване (по имейл)</button>
           <a class="btn" href="#pay">Премини към плащане (£60)</a>
         </div>
       </form>
+
+      <style>
+        label{display:grid;gap:6px;font-weight:600}
+        .input{width:100%;padding:12px 12px;border:1px solid var(--ring);border-radius:10px;background:#fff}
+        .input:focus{outline:2px solid rgba(24,58,45,.25)}
+      </style>
     </div>
 
     <div class="span-4 card section">
       <h3>Потвърдени отбори</h3>
-      <p class="muted" id="teamsNote">Добавете отборите – (локален списък за предварителен преглед).</p>
-      <ol id="teamList" class="list"></ol>
-      <button class="btn" style="margin-top:8px" onclick="clearTeams()">Изчисти списъка (локално)</button>
+     
+      <ol class="list" id="teamList" style="list-style-type: decimal; padding-left: 1.2rem;">
+
+        
+        <li><strong>Amazon Flex</strong> — Мартин & Светослав </li>
+        <li><strong>Gillingham United</strong> — Васил & Горан </li>
+        
+      </ol>  
+
+	  
+	  
     </div>
   </section>
 
@@ -131,6 +146,7 @@
       <h3>Плащане (предварително) – £60 / отбор</h3>
       <p class="muted">Плащането потвърждава участието. Моля добавете <strong>името на отбора</strong> в описанието.</p>
       <div style="display:grid;gap:12px">
+        <!-- TODO: Replace the href values with your real links -->
         <a class="btn accent" href="#" target="_blank" rel="noopener">Плати с Revolut</a>
         <a class="btn primary" href="#" target="_blank" rel="noopener">Плати с Monzo</a>
         <a class="btn" href="#" target="_blank" rel="noopener">Плати с PayPal</a>
@@ -154,86 +170,34 @@
         <button class="btn" onclick="copyBank()">Копирай детайлите</button>
         <div class="qr">QR (по избор)</div>
       </div>
-    </div>
-  </section>
-
-  <!-- Bracket -->
-  <section class="grid">
-    <div class="span-12 card section">
-      <h3>Схема на турнира (4 отбора)</h3>
-      <div class="muted">Best‑of‑3 по една среща. Победителите играят финал. При равни победи в групата – head‑to‑head.</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px">
-        <div class="card section">
-          <strong>Полуфинал A</strong>
-          <div>Отбор 1 ________</div>
-          <div>Отбор 2 ________</div>
-        </div>
-        <div class="card section">
-          <strong>Полуфинал B</strong>
-          <div>Отбор 3 ________</div>
-          <div>Отбор 4 ________</div>
-        </div>
-        <div class="card section">
-          <strong>Финал</strong>
-          <div>Победител A ________</div>
-          <div>Победител B ________</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Rules -->
-  <section id="rules" class="grid">
-    <div class="span-12 card section rules">
-      <h3>Кратки правила</h3>
-      <ol>
-        <li><strong>Режим:</strong> С от коз, Без коз (sans atout) или Всичко коз (tout atout) – обявява се преди раздаването.</li>
-        <li><strong>Мач:</strong> Best‑of‑3 раздавания (първи до 2 спечелени раздавания).</li>
-        <li><strong>Победител в раздаване:</strong> Отборът с повече точки в това раздаване.</li>
-        <li><strong>Белот‑Ребелот:</strong> +20 т.</li>
-        <li><strong>Последен взят:</strong> +10 т.; Капо (всички ръце) +90 т.</li>
-        <li><strong>Турнир:</strong> Повече спечелени мачове → класиране. При равенство – директен двубой (head‑to‑head).</li>
-        <li><strong>Честна игра:</strong> без телефони по време на ръка; дилърът се сменя по часовник.</li>
-        <li><strong>Възраст:</strong> 18+ (сервира се алкохол).</li>
-      </ol>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="container">Въпроси? Пишете на <a href="mailto:you@example.com">you@example.com</a> или ни пишете в WhatsApp. Вижте секция „Плащане“ за предварително потвърждение.</div>
-</footer>
-
-<script>
-  // Lightweight local preview list (organizer can keep track on the day)
-  const key='belote_teams';
-  const listEl=()=>document.getElementById('teamList');
-  function renderTeams(){
-    const arr=JSON.parse(localStorage.getItem(key)||'[]');
-    listEl().innerHTML='';
-    arr.forEach((t,i)=>{
-      const li=document.createElement('li');
-      li.style.margin='8px 0';
-      li.innerHTML = `<strong>${i+1}. ${t.team}</strong> — ${t.p1} & ${t.p2} <span class="muted">(${t.email})</span>` + (t.paid? ' <span class="badge" style="margin-left:6px;background:var(--ink);color:#fff">Платено</span>':'' );
-      listEl().appendChild(li);
-    });
-    document.getElementById('teamsNote').textContent = arr.length? 'Списъкът е запазен само на това устройство.' : 'Все още няма записани отбори (преглед).';
-  }
-  function addTeam(obj){
-    const arr=JSON.parse(localStorage.getItem(key)||'[]');
-    arr.push(obj); localStorage.setItem(key,JSON.stringify(arr)); renderTeams();
-  }
-  function clearTeams(){localStorage.removeItem(key); renderTeams();}
+      <script>
+  // Формата за записване: изпраща имейл до организатора; няма автоматично добавяне към списъка
   function handleSubmit(e){
-    const f=e.target; const data=Object.fromEntries(new FormData(f).entries());
-    addTeam({...data, paid:false});
-    alert('Благодарим! Провери имейла си – и премини към плащане, за да потвърдиш.');
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target).entries());
+    const to = 'schupenyolo@gmail.com';
+    const subject = `Белот – Нов отбор: ${data.team}`;
+    const body = [
+      `Име на отбор: ${data.team}`,
+      `Играч 1: ${data.p1}`,
+      `Играч 2: ${data.p2}`,
+      `Имейл за контакт: ${data.email}`,
+      data.phone? `Телефон: ${data.phone}`:''
+    ].filter(Boolean).join('
+');
+    const mailto = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailto;
+    alert('Формулярът отвори имейл с попълнена информация. Изпрати имейла, за да получим заявката.');
+    e.target.reset();
   }
   function copyBank(){
-    const str = `Получател: ${document.getElementById('accName').textContent}\nSort: ${document.getElementById('accSort').textContent}\nСметка: ${document.getElementById('accNo').textContent}\nСума: £60\nОснование: Белот – [Име на отбор]`;
+    const str = `Получател: ${document.getElementById('accName')?.textContent||''}
+Sort: ${document.getElementById('accSort')?.textContent||''}
+Сметка: ${document.getElementById('accNo')?.textContent||''}
+Сума: £60
+Основание: Белот – [Име на отбор]`;
     navigator.clipboard.writeText(str).then(()=>alert('Детайлите са копирани.'));
   }
-  document.addEventListener('DOMContentLoaded', renderTeams);
 </script>
 </body>
 </html>
